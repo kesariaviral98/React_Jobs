@@ -3,9 +3,11 @@ import HomePage from "./pages/HomePage.jsx";
 import MainLayout from "./layouts/MainLayout.jsx";
 import JobsPage from "./pages/JobsPage.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
-import JobPage, {jobLoader} from "./pages/JobPage.jsx";
+import JobPage from "./pages/JobPage.jsx";
 import AddJobPage from "./pages/AddJobPage.jsx";
 import EditJobPage from "./pages/EditJobPage.jsx";
+import jobLoader from "./loaders/jobLoader.js";
+import { createJob, deleteJobById, updateJobById } from "./api/jobsApi.js";
 import {
   Route,
   createRoutesFromElements,
@@ -16,32 +18,15 @@ import {
 const App = () => {
 
   const addJob = async (newJob) => {
-    const res = await fetch('/api/jobs', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(newJob),
-    });
-    return;
+    await createJob(newJob);
   };
 
   const deleteJob = async (id) => {
-    const res = await fetch(`/api/jobs/${id}`, {
-      method: 'DELETE',
-    });
-    return;
+    await deleteJobById(id);
   };
 
   const updateJob = async (job) => {
-    const res = await fetch(`/api/jobs/${job.id}`, {
-      method: 'PUT',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(job),
-    });
-    return;
+    await updateJobById(job);
   };
 
   const router = createBrowserRouter(
